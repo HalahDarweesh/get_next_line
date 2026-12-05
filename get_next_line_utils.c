@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hadarwis <hadarwis@student.42amman.com>    +#+  +:+       +#+        */
+/*   By: hadarwis <hadarwis@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:49:35 by hadarwis          #+#    #+#             */
-/*   Updated: 2026/12/04 17:49:35 by hadarwis         ###   ########.fr       */
+/*   Updated: 2026/12/05 17:06:16 by hadarwis         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "get_next_line.h"
