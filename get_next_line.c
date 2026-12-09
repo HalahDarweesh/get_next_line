@@ -6,7 +6,7 @@
 /*   By: hadarwis <hadarwis@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 18:50:26 by hadarwis          #+#    #+#             */
-/*   Updated: 2026/12/05 17:05:38 by hadarwis         ###   ########.fr       */
+/*   Updated: 2026/12/09 12:36:11 by hadarwis         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,19 +84,15 @@ char	*get_next_line(int fd)
 	char		*line;
 	char		*buffer;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
-		return (free(saved), saved = NULL, NULL);
-	if (!saved)
+	line = NULL;
+	buffer = NULL;
+	if (fd >= 0 && BUFFER_SIZE > 0 && !saved)
 		saved = ft_strdup("");
-	if (!saved)
-		return (NULL);
-	buffer = malloc(BUFFER_SIZE + 1);
-	if (!buffer)
-		return (NULL);
-	if (read_to_newline(fd, &saved, buffer) < 0 || !saved[0])
-		return (free(buffer), free(saved), saved = NULL, NULL);
+	if (fd >= 0 && BUFFER_SIZE > 0 && saved)
+		buffer = malloc(BUFFER_SIZE + 1);
+	if (buffer && read_to_newline(fd, &saved, buffer) == 0 && saved[0])
+		line = extract_line(&saved);
 	free(buffer);
-	line = extract_line(&saved);
 	if (!line)
 	{
 		free(saved);
